@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b1ljnn6lp5b3d"]
+
+[ext_resource type="Script" uid="uid://1ijwd77yegdf" path="res://SCRIPT/Master.gd" id="1_sn6ur"]
+[ext_resource type="Script" uid="uid://b4f7w0y8cst7g" path="res://SCENE/enemy-spawn.gd" id="2_tugwp"]
+
+[node name="Arena" type="Node2D" unique_id=1759485587]
+
+[node name="StateMachine" type="Node" parent="." unique_id=1202223777]
+script = ExtResource("1_sn6ur")
+
+[node name="State" type="Node" parent="StateMachine" unique_id=646033025]
+script = ExtResource("2_tugwp")
+metadata/_custom_type_script = "uid://csiu2euk0y8aa"
