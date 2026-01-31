@@ -1,13 +1,63 @@
 [gd_scene format=3 uid="uid://b1ljnn6lp5b3d"]
 
+[ext_resource type="Script" uid="uid://bb3eej8bool8k" path="res://SCRIPT/game_state.gd" id="1_4vkhw"]
 [ext_resource type="Script" uid="uid://1ijwd77yegdf" path="res://SCRIPT/Master.gd" id="1_sn6ur"]
-[ext_resource type="Script" uid="uid://b4f7w0y8cst7g" path="res://SCENE/enemy-spawn.gd" id="2_tugwp"]
+[ext_resource type="Script" uid="uid://hlmm2sbn5mrs" path="res://SCRIPT/add_masks.gd" id="2_fhe5m"]
+[ext_resource type="Script" uid="uid://b4f7w0y8cst7g" path="res://SCRIPT/enemy-spawn.gd" id="2_tugwp"]
+[ext_resource type="PackedScene" uid="uid://dgejc4phpfdl6" path="res://SCENE/Problems/problem.tscn" id="3_0ku7f"]
+[ext_resource type="PackedScene" uid="uid://uosh2nxawhli" path="res://SCENE/Masks/masks.tscn" id="3_hj5q4"]
+[ext_resource type="Script" uid="uid://bwj2vkk75kmqo" path="res://SCRIPT/move_mask.gd" id="6_smiau"]
+[ext_resource type="Script" uid="uid://cg0kjlhxvv0r2" path="res://SCRIPT/end_turn.gd" id="8_kiymq"]
+
+[sub_resource type="Curve2D" id="Curve2D_tugwp"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -760, -376, 0, 0, 0, 0, 768, -392, 0, 0, 0, 0, 768, 384, 0, 0, 0, 0, -776, 376, 0, 0, 0, 0, -760, -376)
+}
+point_count = 5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fhe5m"]
+size = Vector2(1272, 576)
 
 [node name="Arena" type="Node2D" unique_id=1759485587]
 
-[node name="StateMachine" type="Node" parent="." unique_id=1202223777]
-script = ExtResource("1_sn6ur")
+[node name="GameState" type="Node" parent="." unique_id=150656953]
+script = ExtResource("1_4vkhw")
 
-[node name="State" type="Node" parent="StateMachine" unique_id=646033025]
-script = ExtResource("2_tugwp")
+[node name="Camera2D" type="Camera2D" parent="." unique_id=436024651]
+
+[node name="Path2D" type="Path2D" parent="." unique_id=476801096]
+curve = SubResource("Curve2D_tugwp")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=68995658]
+position = Vector2(-760, -376)
+rotation = -0.0104708215
+
+[node name="StateMachine" type="Node" parent="." unique_id=1202223777 node_paths=PackedStringArray("current_state")]
+script = ExtResource("1_sn6ur")
+current_state = NodePath("Add Masks")
+
+[node name="Add Masks" type="Node" parent="StateMachine" unique_id=1081475415 node_paths=PackedStringArray("spawn_area")]
+script = ExtResource("2_fhe5m")
+masks_scene = ExtResource("3_hj5q4")
+spawn_area = NodePath("../../Area2D")
 metadata/_custom_type_script = "uid://csiu2euk0y8aa"
+
+[node name="Spawn Enemy" type="Node" parent="StateMachine" unique_id=646033025 node_paths=PackedStringArray("spawn_path")]
+script = ExtResource("2_tugwp")
+enemy_scene = ExtResource("3_0ku7f")
+spawn_path = NodePath("../../Path2D/PathFollow2D")
+metadata/_custom_type_script = "uid://csiu2euk0y8aa"
+
+[node name="Move Mask" type="Node" parent="StateMachine" unique_id=985197423]
+script = ExtResource("6_smiau")
+metadata/_custom_type_script = "uid://csiu2euk0y8aa"
+
+[node name="End Turn" type="Node" parent="StateMachine" unique_id=955819663]
+script = ExtResource("8_kiymq")
+metadata/_custom_type_script = "uid://csiu2euk0y8aa"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=585202860]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=412728445]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_fhe5m")

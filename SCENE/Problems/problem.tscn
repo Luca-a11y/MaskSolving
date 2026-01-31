@@ -1,6 +1,24 @@
 [gd_scene format=3 uid="uid://dgejc4phpfdl6"]
 
 [ext_resource type="Script" uid="uid://c2qaxs6vj0eu3" path="res://SCENE/Problems/problem.gd" id="1_r6ohb"]
+[ext_resource type="Texture2D" uid="uid://8qybrvkogr2" path="res://icon.svg" id="2_5xilq"]
+[ext_resource type="Shader" uid="uid://c3fqgr35nqf2x" path="res://ASSETS/Shaders/EventColorize.gdshader" id="2_yrfr0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_052q2"]
+shader = ExtResource("2_yrfr0")
+shader_parameter/amount = 0.5230000248425
 
 [node name="Problem" type="Node2D" unique_id=1627503508]
 script = ExtResource("1_r6ohb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=124076367]
+material = SubResource("ShaderMaterial_052q2")
+texture = ExtResource("2_5xilq")
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=10311511]
+offset_left = -24.0
+offset_top = 28.0
+offset_right = 56.0
+offset_bottom = 60.0
+placeholder_text = "100"
+metadata/_edit_use_anchors_ = true

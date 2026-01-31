@@ -1,18 +1,28 @@
 extends Node2D
 
+@export var solved_amount: float = 200
+
 @export_category("Statistics")
-@export var red : int = 0
-@export var blue : int = 0
-@export var yellow : int = 0
-@export var green : int = 0
-@export var purple : int = 0
-@export var orange : int = 0
+@export var Str : int = 0
+@export var Dex : int = 0
+@export var Cos : int = 0
+@export var Int : int = 0
+@export var Wis : int = 0
+@export var Car : int = 0
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+var str_power: float = 0.0
+var dex_power: float = 0.0
+var cos_power: float = 0.0
+var int_power: float = 0.0
+var wis_power: float = 0.0
+var car_power: float = 0.0
 
+@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var text_edit: TextEdit = $TextEdit
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	var total_power : float = str_power + dex_power + cos_power + int_power + wis_power + car_power
+	sprite_2d.material.set_shader_parameter("amount", total_power / solved_amount)
+	
+	var amount: float = total_power
+	text_edit.text = "%s" % amount

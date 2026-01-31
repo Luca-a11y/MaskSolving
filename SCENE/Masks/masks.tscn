@@ -1,10 +1,20 @@
 [gd_scene format=3 uid="uid://uosh2nxawhli"]
 
 [ext_resource type="Script" uid="uid://bypdrjsqgdlc8" path="res://SCENE/Masks/masks.gd" id="1_gntqs"]
-[ext_resource type="Texture2D" uid="uid://8qybrvkogr2" path="res://icon.svg" id="2_2ksla"]
+[ext_resource type="Texture2D" uid="uid://dvbfapayeocl7" path="res://ASSETS/Masks/Afrodite.png" id="2_gntqs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gntqs"]
+size = Vector2(70, 64)
 
 [node name="Masks" type="Node2D" unique_id=475279851]
 script = ExtResource("1_gntqs")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1754758527]
-texture = ExtResource("2_2ksla")
+scale = Vector2(0.13793111, 0.13793105)
+texture = ExtResource("2_gntqs")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1010317903]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=954209382]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_gntqs")

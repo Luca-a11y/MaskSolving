@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://dgejc4phpfdl6"]
+
+[ext_resource type="Script" uid="uid://c2qaxs6vj0eu3" path="res://SCENE/Problems/problem.gd" id="1_r6ohb"]
+[ext_resource type="Texture2D" uid="uid://8qybrvkogr2" path="res://icon.svg" id="2_5xilq"]
+[ext_resource type="Shader" uid="uid://b16ny5ufuk5sm" path="res://ASSETS/Shaders/progress-bar.gdshader" id="3_yrfr0"]
+[ext_resource type="Texture2D" uid="uid://dvbfapayeocl7" path="res://ASSETS/Masks/Afrodite.png" id="4_052q2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_052q2"]
+shader = ExtResource("3_yrfr0")
+shader_parameter/color = Vector4(1, 0, 0, 1)
+shader_parameter/progress = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yrfr0"]
+shader = ExtResource("3_yrfr0")
+shader_parameter/color = Vector4(1, 0.5, 0, 1)
+shader_parameter/progress = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0xhmu"]
+shader = ExtResource("3_yrfr0")
+shader_parameter/color = Vector4(1, 1, 0, 1)
+shader_parameter/progress = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8ptg8"]
+shader = ExtResource("3_yrfr0")
+shader_parameter/color = Vector4(0, 0.245, 1, 1)
+shader_parameter/progress = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e3jws"]
+shader = ExtResource("3_yrfr0")
+shader_parameter/color = Vector4(-0.23, 1, 0.32, 1)
+shader_parameter/progress = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m137t"]
+shader = ExtResource("3_yrfr0")
+shader_parameter/color = Vector4(0.56, 0, 1, 1)
+shader_parameter/progress = 1.0
+
+[node name="Problem" type="Node2D" unique_id=1627503508]
+script = ExtResource("1_r6ohb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=124076367]
+modulate = Color(1, 0, 1, 1)
+texture = ExtResource("2_5xilq")
+
+[node name="str" type="Sprite2D" parent="." unique_id=690180356]
+material = SubResource("ShaderMaterial_052q2")
+position = Vector2(84, -32)
+scale = Vector2(0.18749997, 0.5)
+texture = ExtResource("4_052q2")
+
+[node name="dex" type="Sprite2D" parent="." unique_id=822606961]
+material = SubResource("ShaderMaterial_yrfr0")
+position = Vector2(115.999985, -32)
+scale = Vector2(0.18749997, 0.5)
+texture = ExtResource("2_5xilq")
+
+[node name="cos" type="Sprite2D" parent="." unique_id=570269114]
+material = SubResource("ShaderMaterial_0xhmu")
+position = Vector2(147.99998, -32)
+scale = Vector2(0.18749997, 0.5)
+texture = ExtResource("2_5xilq")
+
+[node name="int" type="Sprite2D" parent="." unique_id=2032116314]
+material = SubResource("ShaderMaterial_8ptg8")
+position = Vector2(211.99997, -32)
+scale = Vector2(0.18749997, 0.5)
+texture = ExtResource("2_5xilq")
+
+[node name="wis" type="Sprite2D" parent="." unique_id=1198716699]
+material = SubResource("ShaderMaterial_e3jws")
+position = Vector2(180, -32)
+scale = Vector2(0.18749997, 0.5)
+texture = ExtResource("2_5xilq")
+
+[node name="car" type="Sprite2D" parent="." unique_id=965248337]
+material = SubResource("ShaderMaterial_m137t")
+position = Vector2(243.99997, -32)
+scale = Vector2(0.18749997, 0.5)
+texture = ExtResource("2_5xilq")
